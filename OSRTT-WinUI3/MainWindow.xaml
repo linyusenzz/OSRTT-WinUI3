@@ -1,0 +1,182 @@
+<Window
+    x:Class="OSRTT_WinUI3.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid x:Name="RootGrid" Background="Transparent">
+        <Grid.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.ThemeDictionaries>
+                    <ResourceDictionary x:Key="Light">
+                        <AcrylicBrush x:Key="NavigationViewDefaultPaneBackground"
+                                      TintColor="#FFFFFFFF"
+                                      TintOpacity="0.18"
+                                      FallbackColor="#F4F7FAFD" />
+                        <AcrylicBrush x:Key="NavigationViewExpandedPaneBackground"
+                                      TintColor="#FFFFFFFF"
+                                      TintOpacity="0.18"
+                                      FallbackColor="#F4F7FAFD" />
+                        <AcrylicBrush x:Key="NavigationViewTopPaneBackground"
+                                      TintColor="#FFFFFFFF"
+                                      TintOpacity="0.14"
+                                      FallbackColor="#F4F7FAFD" />
+                        <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#1F0078D4" />
+                        <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#290078D4" />
+                        <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#330078D4" />
+                        <SolidColorBrush x:Key="NavigationViewItemSeparatorForeground" Color="#00000000" />
+                        <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#00000000" />
+                    </ResourceDictionary>
+                    <ResourceDictionary x:Key="Dark">
+                        <AcrylicBrush x:Key="NavigationViewDefaultPaneBackground"
+                                      TintColor="#FF17191C"
+                                      TintOpacity="0.18"
+                                      FallbackColor="#D81A1C1F" />
+                        <AcrylicBrush x:Key="NavigationViewExpandedPaneBackground"
+                                      TintColor="#FF17191C"
+                                      TintOpacity="0.18"
+                                      FallbackColor="#D81A1C1F" />
+                        <AcrylicBrush x:Key="NavigationViewTopPaneBackground"
+                                      TintColor="#FF17191C"
+                                      TintOpacity="0.14"
+                                      FallbackColor="#D81A1C1F" />
+                        <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#330078D4" />
+                        <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#400078D4" />
+                        <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#4D0078D4" />
+                        <SolidColorBrush x:Key="NavigationViewItemSeparatorForeground" Color="#00000000" />
+                        <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#00000000" />
+                    </ResourceDictionary>
+                </ResourceDictionary.ThemeDictionaries>
+                <Thickness x:Key="NavigationViewBorderThickness">0</Thickness>
+                <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+            </ResourceDictionary>
+        </Grid.Resources>
+        <NavigationView
+            x:Name="NavView"
+            AutomationProperties.Name="OSRTT navigation"
+            Background="Transparent"
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="True"
+            IsTitleBarAutoPaddingEnabled="True"
+            OpenPaneLength="240"
+            SelectionChanged="NavView_SelectionChanged"
+            ExpandedModeThresholdWidth="1024">
+
+            <!-- Navigation Menu Items -->
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    x:Name="NavHome"
+                    Content="仪表板"
+                    Tag="Home"
+                    AutomationProperties.Name="仪表板">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Home" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItemSeparator />
+
+                <NavigationViewItemHeader x:Name="NavTestingHeader" Content="测试" />
+
+                <NavigationViewItem
+                    x:Name="NavResponseTime"
+                    Content="响应时间"
+                    Tag="ResponseTime"
+                    AutomationProperties.Name="响应时间">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9F5;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavGamma"
+                    Content="Gamma 校准"
+                    Tag="Gamma"
+                    AutomationProperties.Name="Gamma 校准">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE793;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavInputLag"
+                    Content="输入延迟"
+                    Tag="InputLag"
+                    AutomationProperties.Name="输入延迟">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE961;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavLiveView"
+                    Content="实时视图"
+                    Tag="LiveView"
+                    AutomationProperties.Name="实时视图">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="View" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItemSeparator />
+
+                <NavigationViewItemHeader x:Name="NavAnalysisHeader" Content="分析" />
+
+                <NavigationViewItem
+                    x:Name="NavHeatmaps"
+                    Content="热力图与图表"
+                    Tag="Heatmaps"
+                    AutomationProperties.Name="热力图与图表">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9D2;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavResults"
+                    Content="结果查看"
+                    Tag="Results"
+                    AutomationProperties.Name="结果查看">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="OpenFile" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <!-- Settings Page -->
+            <NavigationView.PaneFooter>
+                <StackPanel Padding="12,4">
+                    <TextBlock
+                        x:Name="VersionText"
+                        FontSize="11"
+                        Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                        Text="版本 V4.9" />
+                </StackPanel>
+            </NavigationView.PaneFooter>
+
+            <NavigationView.Header>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="36"
+                        Height="36"
+                        Margin="0,0,12,0"
+                        Background="{ThemeResource OSRTTAccentSubtleBrush}"
+                        CornerRadius="{ThemeResource ControlCornerRadius}">
+                        <FontIcon Glyph="&#xE7F8;" Foreground="{ThemeResource OSRTTAccentBrush}" FontSize="18" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Style="{StaticResource PageHeaderStackStyle}">
+                        <TextBlock Text="OSRTT" FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock x:Name="SubtitleText" Text="开源响应时间测试工具" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Grid>
+            </NavigationView.Header>
+
+            <!-- Content Frame -->
+            <Frame x:Name="ContentFrame" Margin="0,0,12,12" />
+        </NavigationView>
+    </Grid>
+</Window>

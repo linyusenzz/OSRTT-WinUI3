@@ -1,0 +1,248 @@
+﻿<Page
+    x:Class="OSRTT_WinUI3.Pages.ResultsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:scottplot="using:ScottPlot.WinUI"
+    Background="Transparent">
+    <ScrollViewer Background="Transparent">
+        <Border Style="{StaticResource PageSurfaceStyle}" Margin="8,0,8,8">
+        <StackPanel Style="{StaticResource PageContentStackStyle}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Border Style="{StaticResource DashboardSideIconBadgeStyle}">
+                    <FontIcon
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="15"
+                        Foreground="{ThemeResource OSRTTAccentBrush}"
+                        Glyph="&#xE8A5;" />
+                </Border>
+                <StackPanel Style="{StaticResource PageHeaderStackStyle}">
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="结果查看" />
+                    <TextBlock
+                        Style="{StaticResource PageDescriptionTextStyle}"
+                        Text="查看、分析并导出保存的测试结果" />
+                </StackPanel>
+            </StackPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox
+                    x:Name="RunSelector"
+                    Grid.Column="0"
+                    MinWidth="300"
+                    HorizontalAlignment="Left"
+                    PlaceholderText="选择测试记录..."
+                    ItemsSource="{Binding ResultRuns}"
+                    SelectedItem="{Binding SelectedRun, Mode=TwoWay}"
+                    SelectionChanged="RunSelector_SelectionChanged" />
+                <Button
+                    Grid.Column="1"
+                    Margin="8,0"
+                    Style="{StaticResource SubtleCommandButtonStyle}"
+                    Click="RefreshBtn_Click"
+                    AutomationProperties.Name="刷新结果列表">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Style="{StaticResource AnalysisCommandIconStyle}" Glyph="&#xE72C;" />
+                        <TextBlock Text="刷新" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Grid.Column="2"
+                    Margin="8,0"
+                    Style="{StaticResource SubtleCommandButtonStyle}"
+                    Click="ImportRawBtn_Click"
+                    AutomationProperties.Name="导入结果">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Style="{StaticResource AnalysisCommandIconStyle}" Glyph="&#xE8E5;" />
+                        <TextBlock Text="导入结果" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Grid.Column="3"
+                    Style="{StaticResource SubtleCommandButtonStyle}"
+                    Click="ExportBtn_Click"
+                    AutomationProperties.Name="导出 CSV">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Style="{StaticResource AnalysisCommandIconStyle}" Glyph="&#xE74E;" />
+                        <TextBlock Text="导出 CSV" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <InfoBar
+                x:Name="ResultsInfoBar"
+                IsClosable="False"
+                IsIconVisible="True"
+                IsOpen="True"
+                Severity="Informational"
+                Title="{Binding StatusTitle}"
+                Message="{Binding StatusMessage}" />
+
+            <!-- Summary stats -->
+            <Expander Header="摘要" IsExpanded="True">
+                <Grid Style="{StaticResource MetricGridStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource MetricCardStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="平均 Complete" />
+                            <TextBlock Style="{StaticResource SummaryValueTextStyle}" Text="{Binding AverageAllTransitions}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource MetricCardStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="平均 Perceived GtG" />
+                            <TextBlock Style="{StaticResource SummaryValueTextStyle}" Text="{Binding AverageGtg}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource MetricCardStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="平均 Overshoot" />
+                            <TextBlock Style="{StaticResource SummaryValueTextStyle}" Text="{Binding AverageOvershoot}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource MetricCardStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Visual Response Rating" />
+                            <TextBlock Style="{StaticResource SummaryValueTextStyle}" Text="{Binding AverageVrr}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Expander>
+
+            <!-- Response time chart placeholder -->
+            <Expander Header="响应时间图表" IsExpanded="True">
+                <StackPanel Style="{StaticResource CompactExpanderContentStackStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <RadioButton
+                            x:Name="RadioComplete"
+                            Style="{StaticResource ChartModeRadioButtonStyle}"
+                            GroupName="ChartMode"
+                            Tag="complete"
+                            Checked="ChartMode_Changed"
+                            AutomationProperties.Name="Complete 完成模式">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Style="{StaticResource ChartModeIconBadgeStyle}" Background="#FF107C10">
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource OSRTTOnAccentBrush}"
+                                        Glyph="&#xE73E;" />
+                                </Border>
+                                <TextBlock Text="Complete 完成" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton
+                            Style="{StaticResource ChartModeRadioButtonStyle}"
+                            GroupName="ChartMode"
+                            Tag="perceived"
+                            Checked="ChartMode_Changed"
+                            AutomationProperties.Name="Perceived 感知模式">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Style="{StaticResource ChartModeIconBadgeStyle}" Background="#FFCA5010">
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource OSRTTOnAccentBrush}"
+                                        Glyph="&#xE9F5;" />
+                                </Border>
+                                <TextBlock Text="Perceived 感知" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton
+                            Style="{StaticResource ChartModeRadioButtonStyle}"
+                            GroupName="ChartMode"
+                            Tag="initial"
+                            Checked="ChartMode_Changed"
+                            AutomationProperties.Name="Initial 初始模式">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Style="{StaticResource ChartModeIconBadgeStyle}" Background="#FF0078D4">
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource OSRTTOnAccentBrush}"
+                                        Glyph="&#xE916;" />
+                                </Border>
+                                <TextBlock Text="Initial 初始" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                    <Border Style="{StaticResource ChartPanelStyle}">
+                        <scottplot:WinUIPlot x:Name="ChartControl" Height="260" />
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Transition results list -->
+            <Expander Header="已处理转换" IsExpanded="True">
+                <StackPanel Style="{StaticResource CompactExpanderContentStackStyle}">
+                    <Border Style="{StaticResource ChartPanelStyle}">
+                        <ListView
+                            ItemsSource="{Binding Results}"
+                            MaxHeight="520"
+                            Padding="0"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.HorizontalScrollMode="Enabled"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListView.Header>
+                                <Grid MinWidth="760" Style="{StaticResource ResultsTableRowGridStyle}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="84" />
+                                        <ColumnDefinition Width="84" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="150" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Style="{StaticResource TableHeaderTextStyle}" Text="起始 RGB" />
+                                    <TextBlock Grid.Column="1" Style="{StaticResource TableHeaderTextStyle}" Text="目标 RGB" />
+                                    <TextBlock Grid.Column="2" Style="{StaticResource TableHeaderTextStyle}" Text="Initial" />
+                                    <TextBlock Grid.Column="3" Style="{StaticResource TableHeaderTextStyle}" Text="Perceived" />
+                                    <TextBlock Grid.Column="4" Style="{StaticResource TableHeaderTextStyle}" Text="Complete" />
+                                    <TextBlock Grid.Column="5" Style="{StaticResource TableHeaderTextStyle}" Text="Overshoot" />
+                                    <TextBlock Grid.Column="6" Style="{StaticResource TableHeaderTextStyle}" Text="Visual Response Rating" />
+                                </Grid>
+                            </ListView.Header>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid MinWidth="760" Style="{StaticResource ResultsTableRowGridStyle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="84" />
+                                            <ColumnDefinition Width="84" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="150" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource TableValueTextStyle}" Text="{Binding StartingRGB}" />
+                                        <TextBlock Grid.Column="1" Style="{StaticResource TableValueTextStyle}" Text="{Binding EndRGB}" />
+                                        <TextBlock Grid.Column="2" Style="{StaticResource TableValueTextStyle}" Text="{Binding InitTime}" />
+                                        <TextBlock Grid.Column="3" Style="{StaticResource TableValueTextStyle}" Text="{Binding PerTime}" />
+                                        <TextBlock Grid.Column="4" Style="{StaticResource TableValueTextStyle}" Text="{Binding CompTime}" />
+                                        <TextBlock Grid.Column="5" Style="{StaticResource TableValueTextStyle}" Text="{Binding Overshoot}" />
+                                        <TextBlock Grid.Column="6" Style="{StaticResource TableValueTextStyle}" Text="{Binding VisualResponseRating}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Border>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,242 @@
+﻿<Page
+    x:Class="OSRTT_WinUI3.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer Background="Transparent">
+        <Border Style="{StaticResource PageSurfaceStyle}" Margin="8,0,8,8" MaxWidth="960" HorizontalAlignment="Left">
+        <StackPanel Style="{StaticResource PageContentStackStyle}">
+            <StackPanel Style="{StaticResource PageHeaderStackStyle}">
+                <TextBlock x:Name="SettingsTitle" Style="{StaticResource SectionTitleStyle}" Text="Settings" />
+                <TextBlock
+                    x:Name="SettingsSubtitle"
+                    Style="{StaticResource PageDescriptionTextStyle}"
+                    Text="Configure application preferences"
+                    />
+            </StackPanel>
+
+            <!-- General Settings -->
+            <Expander
+                x:Name="GeneralExpander"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Header="General"
+                IsExpanded="True">
+                <StackPanel Style="{StaticResource ExpanderContentStackStyle}">
+                    <ToggleSwitch
+                        x:Name="MinToTraySwitch"
+                        Header="Minimise to system tray"
+                        OffContent="Off"
+                        OnContent="On" />
+                    <ToggleSwitch
+                        x:Name="UsbOutputSwitch"
+                        Header="Save USB output"
+                        OffContent="Off"
+                        OnContent="On" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FormLabelTextStyle}" Text="Default test runs" />
+                        <NumberBox
+                            x:Name="RunsBox"
+                            Grid.Column="1"
+                            Minimum="1"
+                            Maximum="100"
+                            Style="{StaticResource SettingsNumberBoxStyle}" />
+                    </Grid>
+                </StackPanel>
+            </Expander>
+
+            <!-- Theme -->
+            <Expander
+                x:Name="AppearanceExpander"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Header="Appearance"
+                IsExpanded="True">
+                <StackPanel Style="{StaticResource ExpanderContentStackStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="ThemeLabel" Style="{StaticResource FormLabelTextStyle}" Text="Theme" />
+                        <ComboBox
+                            x:Name="ThemeCombo"
+                            Grid.Column="1"
+                            Grid.Row="0"
+                            Style="{StaticResource FormComboBoxStyle}"
+                            SelectedIndex="0" />
+                        <TextBlock x:Name="LanguageLabel" Grid.Row="2" Style="{StaticResource FormLabelTextStyle}" Text="Language" />
+                        <ComboBox
+                            x:Name="LanguageCombo"
+                            Grid.Column="1"
+                            Grid.Row="2"
+                            Style="{StaticResource FormComboBoxStyle}"
+                            SelectedIndex="0" />
+                    </Grid>
+                    <TextBlock
+                        x:Name="RestartHintText"
+                        Style="{StaticResource CaptionTextStyle}"
+                        Text="Theme and language changes apply when settings are saved."
+                        />
+                </StackPanel>
+            </Expander>
+
+            <!-- Processing Settings -->
+            <Expander
+                x:Name="ProcessingExpander"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Header="Processing"
+                IsExpanded="False">
+                <StackPanel Style="{StaticResource ExpanderContentStackStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Style="{StaticResource FormLabelTextStyle}" Text="RT Processing Method" />
+                        <ComboBox
+                            x:Name="RtMethodCombo"
+                            Grid.Column="1"
+                            Grid.Row="0"
+                            Style="{StaticResource FormComboBoxStyle}" />
+
+                        <TextBlock Grid.Row="2" Style="{StaticResource FormLabelTextStyle}" Text="Overshoot Processing Method" />
+                        <ComboBox
+                            x:Name="OsMethodCombo"
+                            Grid.Column="1"
+                            Grid.Row="2"
+                            Style="{StaticResource FormComboBoxStyle}" />
+
+                        <TextBlock Grid.Row="4" Style="{StaticResource FormLabelTextStyle}" Text="Moving Average Window" />
+                        <ComboBox
+                            x:Name="MovingAvgCombo"
+                            Grid.Column="1"
+                            Grid.Row="4"
+                            Style="{StaticResource FormComboBoxStyle}" />
+
+                        <ToggleSwitch
+                            x:Name="GammaCorrectedSwitch"
+                            Grid.Column="1"
+                            Grid.Row="6"
+                            Header="Gamma Corrected Processing"
+                            OffContent="Off"
+                            OnContent="On" />
+
+                        <ToggleSwitch
+                            x:Name="FlickerCullingSwitch"
+                            Grid.Column="1"
+                            Grid.Row="8"
+                            Header="Flicker Culling"
+                            OffContent="Off"
+                            OnContent="On" />
+                    </Grid>
+                </StackPanel>
+            </Expander>
+
+            <!-- Updates -->
+            <Expander
+                x:Name="UpdatesExpander"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Header="Updates"
+                IsExpanded="True">
+                <StackPanel Style="{StaticResource ExpanderContentStackStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="8" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Style="{StaticResource FormLabelTextStyle}" Text="Current Version" />
+                        <TextBlock
+                            x:Name="VersionText"
+                            Grid.Column="1"
+                            Grid.Row="0"
+                            Style="{StaticResource SemiBoldTextStyle}"
+                            Text="V4.9" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource FormLabelTextStyle}" Text="Update Status" />
+                        <TextBlock
+                            x:Name="UpdateStatusText"
+                            Grid.Column="1"
+                            Grid.Row="2"
+                            Text="Not checked" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button
+                            x:Name="CheckUpdateBtn"
+                            Content="Check for Updates"
+                            Click="CheckUpdateBtn_Click" />
+                        <Button
+                            x:Name="DownloadBtn"
+                            Content="Download Update"
+                            Visibility="Collapsed"
+                            Click="DownloadBtn_Click" />
+                        <ProgressRing
+                            x:Name="UpdateProgress"
+                            Style="{StaticResource SmallProgressRingStyle}"
+                            IsActive="False"
+                            Visibility="Collapsed" />
+                    </StackPanel>
+                </StackPanel>
+            </Expander>
+
+            <!-- Save button -->
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                <Button
+                    x:Name="SaveBtn"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Content="Save Settings"
+                    Click="SaveBtn_Click" />
+                <TextBlock
+                    x:Name="SaveStatusText"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                    Text="" />
+            </StackPanel>
+
+            <!-- About -->
+            <Expander
+                x:Name="AboutExpander"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Header="About"
+                IsExpanded="False">
+                <StackPanel Style="{StaticResource CompactExpanderContentStackStyle}">
+                    <TextBlock Style="{StaticResource AboutTitleTextStyle}" Text="OSRTT - Open Source Response Time Tool" />
+                    <HyperlinkButton Content="GitHub Repository" NavigateUri="https://github.com/andymanic/OSRTT" />
+                    <TextBlock
+                        Style="{StaticResource CaptionTextStyle}"
+                        Text="Ported to WinUI 3 / .NET 10" />
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>

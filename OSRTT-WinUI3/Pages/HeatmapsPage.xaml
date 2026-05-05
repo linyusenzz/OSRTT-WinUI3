@@ -1,0 +1,79 @@
+<Page
+    x:Class="OSRTT_WinUI3.Pages.HeatmapsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer Background="Transparent">
+        <Border Style="{StaticResource PageSurfaceStyle}" Margin="8,0,8,8">
+        <StackPanel Style="{StaticResource PageContentStackStyle}">
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Border Style="{StaticResource DashboardSideIconBadgeStyle}">
+                    <FontIcon
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="15"
+                        Foreground="{ThemeResource OSRTTAccentBrush}"
+                        Glyph="&#xE9D2;" />
+                </Border>
+                <StackPanel Style="{StaticResource PageHeaderStackStyle}">
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="热力图" />
+                    <TextBlock Style="{StaticResource PageDescriptionTextStyle}"
+                               Text="查看感知响应时间、Overshoot 和 Visual Response Rating 的热力分布" />
+                </StackPanel>
+            </StackPanel>
+
+            <InfoBar x:Name="StatusInfoBar"
+                     IsClosable="False" IsIconVisible="True" IsOpen="True"
+                     Severity="Informational"
+                     Title="暂无数据"
+                     Message="运行测试或加载结果后即可查看热力图。" />
+
+            <!-- Original heatmap view selector -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="BtnPerceived" Click="MetricBtn_Click" Tag="perceived" Style="{StaticResource SelectedMetricChoiceButtonStyle}" AutomationProperties.Name="查看 Perceived 响应热力图">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon Style="{StaticResource AnalysisCommandIconStyle}" Glyph="&#xE9F5;" />
+                        <TextBlock Text="Perceived 响应" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnOvershoot" Click="MetricBtn_Click" Tag="overshoot" Style="{StaticResource MetricChoiceButtonStyle}" AutomationProperties.Name="查看 Overshoot 热力图">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon Style="{StaticResource AnalysisCommandIconStyle}" Glyph="&#xE7C3;" />
+                        <TextBlock Text="Overshoot" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnVrr" Click="MetricBtn_Click" Tag="vrr" Style="{StaticResource MetricChoiceButtonStyle}" AutomationProperties.Name="查看 Visual Response Rating 热力图">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon Style="{StaticResource AnalysisCommandIconStyle}" Glyph="&#xE8A5;" />
+                        <TextBlock Text="Visual Response Rating" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!-- Colour legend -->
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Style="{StaticResource HeatmapLegendSwatchStyle}" Background="#CC4CAF50" />
+                    <TextBlock Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Text="Good" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Style="{StaticResource HeatmapLegendSwatchStyle}" Background="#CCFF9800" />
+                    <TextBlock Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Text="Medium" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Style="{StaticResource HeatmapLegendSwatchStyle}" Background="#CCF44336" />
+                    <TextBlock Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Text="Poor" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Heatmap grid (built in code-behind) -->
+            <Border Style="{StaticResource HeatmapContainerStyle}">
+                <Grid x:Name="HeatmapGrid" />
+            </Border>
+
+        </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>

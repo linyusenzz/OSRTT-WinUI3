@@ -1,0 +1,681 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Fluent surface materials. ThemeResource keeps these live when the user switches theme. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="OSRTTAccentBrush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="OSRTTAccentHoverBrush" Color="#FF106EBE" />
+            <SolidColorBrush x:Key="OSRTTAccentPressedBrush" Color="#FF005A9E" />
+            <SolidColorBrush x:Key="OSRTTAccentSubtleBrush" Color="#1F0078D4" />
+            <SolidColorBrush x:Key="OSRTTOnAccentBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#E6106EBE" />
+            <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#CC005A9E" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#F2FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF106EBE" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF005A9E" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#1F000000" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#5C000000" />
+            <SolidColorBrush x:Key="OSRTTPageSurfaceBrush" Color="#DDF7F9FB" />
+            <AcrylicBrush x:Key="OSRTTCardBrush"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.46"
+                          FallbackColor="#EEF5F8FB" />
+            <SolidColorBrush x:Key="OSRTTCardBorderBrush" Color="#16000000" />
+            <AcrylicBrush x:Key="OSRTTControlBrush"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.40"
+                          FallbackColor="#F0F7F9FC" />
+            <SolidColorBrush x:Key="OSRTTControlBorderBrush" Color="#1F000000" />
+            <AcrylicBrush x:Key="OSRTTIconBadgeBrush"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.58"
+                          FallbackColor="#F5F9FCFF" />
+            <SolidColorBrush x:Key="OSRTTIconBadgeBorderBrush" Color="#260078D4" />
+            <SolidColorBrush x:Key="OSRTTAnalysisIconForegroundBrush" Color="#FF005A9E" />
+            <SolidColorBrush x:Key="OSRTTSubtleTextBrush" Color="#99000000" />
+            <SolidColorBrush x:Key="OSRTTNavigationPaneBrush" Color="#B8FFFFFF" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedBrush" Color="#1F0078D4" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedPointerOverBrush" Color="#290078D4" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedPressedBrush" Color="#330078D4" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF0078D4" />
+            <AcrylicBrush x:Key="OSRTTMetricBrush"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.50"
+                          FallbackColor="#EEF5F8FB" />
+            <AcrylicBrush x:Key="OSRTTChartPanelBrush"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.42"
+                          FallbackColor="#EAF1F5F9" />
+            <AcrylicBrush x:Key="OSRTTFlyoutBrush"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.44"
+                          FallbackColor="#F4F7FAFC" />
+            <SolidColorBrush x:Key="OSRTTFlyoutBorderBrush" Color="#1C000000" />
+            <AcrylicBrush x:Key="ComboBoxDropDownBackground"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.40"
+                          FallbackColor="#F2F7FAFD" />
+            <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#1F000000" />
+            <AcrylicBrush x:Key="FlyoutPresenterBackground"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.40"
+                          FallbackColor="#F4F7FAFD" />
+            <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#1F000000" />
+            <AcrylicBrush x:Key="MenuFlyoutPresenterBackground"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.40"
+                          FallbackColor="#F4F7FAFD" />
+            <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#1F000000" />
+            <AcrylicBrush x:Key="NumberBoxPopupBackground"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.40"
+                          FallbackColor="#F4F7FAFD" />
+            <SolidColorBrush x:Key="NumberBoxPopupBorderBrush" Color="#1F000000" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundPointerOver" Color="#14000000" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundPressed" Color="#1F000000" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelected" Color="#1A0078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelectedPointerOver" Color="#240078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelectedPressed" Color="#2E0078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelectedUnfocused" Color="#140078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrushPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrushSelected" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrushSelectedPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#14000000" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#1F000000" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#1A0078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#240078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#2E0078D4" />
+            <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewItemSeparatorForeground" Color="#00000000" />
+            <AcrylicBrush x:Key="NavigationViewContentBackground"
+                          TintColor="#FFFFFFFF"
+                          TintOpacity="0.18"
+                          FallbackColor="#EAF5F8FB" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#00000000" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="OSRTTAccentBrush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="OSRTTAccentHoverBrush" Color="#FF106EBE" />
+            <SolidColorBrush x:Key="OSRTTAccentPressedBrush" Color="#FF005A9E" />
+            <SolidColorBrush x:Key="OSRTTAccentSubtleBrush" Color="#330078D4" />
+            <SolidColorBrush x:Key="OSRTTOnAccentBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#E6106EBE" />
+            <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#CC005A9E" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#F2FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF0078D4" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF106EBE" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF005A9E" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#1FFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#66FFFFFF" />
+            <SolidColorBrush x:Key="OSRTTPageSurfaceBrush" Color="#B31A1C1E" />
+            <AcrylicBrush x:Key="OSRTTCardBrush"
+                          TintColor="#FF24262A"
+                          TintOpacity="0.42"
+                          FallbackColor="#CC202226" />
+            <SolidColorBrush x:Key="OSRTTCardBorderBrush" Color="#28FFFFFF" />
+            <AcrylicBrush x:Key="OSRTTControlBrush"
+                          TintColor="#FF2A2C31"
+                          TintOpacity="0.34"
+                          FallbackColor="#CC2A2C31" />
+            <SolidColorBrush x:Key="OSRTTControlBorderBrush" Color="#2AFFFFFF" />
+            <AcrylicBrush x:Key="OSRTTIconBadgeBrush"
+                          TintColor="#FF1D2A35"
+                          TintOpacity="0.54"
+                          FallbackColor="#D81A2630" />
+            <SolidColorBrush x:Key="OSRTTIconBadgeBorderBrush" Color="#4D60CDFF" />
+            <SolidColorBrush x:Key="OSRTTAnalysisIconForegroundBrush" Color="#FF60CDFF" />
+            <SolidColorBrush x:Key="OSRTTSubtleTextBrush" Color="#B3FFFFFF" />
+            <SolidColorBrush x:Key="OSRTTNavigationPaneBrush" Color="#80151719" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedBrush" Color="#330078D4" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedPointerOverBrush" Color="#400078D4" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedPressedBrush" Color="#4D0078D4" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF0078D4" />
+            <AcrylicBrush x:Key="OSRTTMetricBrush"
+                          TintColor="#FF2C2F34"
+                          TintOpacity="0.46"
+                          FallbackColor="#C824272C" />
+            <AcrylicBrush x:Key="OSRTTChartPanelBrush"
+                          TintColor="#FF202328"
+                          TintOpacity="0.38"
+                          FallbackColor="#B81F2227" />
+            <AcrylicBrush x:Key="OSRTTFlyoutBrush"
+                          TintColor="#FF25272B"
+                          TintOpacity="0.44"
+                          FallbackColor="#D81F2125" />
+            <SolidColorBrush x:Key="OSRTTFlyoutBorderBrush" Color="#2AFFFFFF" />
+            <AcrylicBrush x:Key="ComboBoxDropDownBackground"
+                          TintColor="#FF25272B"
+                          TintOpacity="0.36"
+                          FallbackColor="#D81F2125" />
+            <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#2AFFFFFF" />
+            <AcrylicBrush x:Key="FlyoutPresenterBackground"
+                          TintColor="#FF25272B"
+                          TintOpacity="0.36"
+                          FallbackColor="#D81F2125" />
+            <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#2AFFFFFF" />
+            <AcrylicBrush x:Key="MenuFlyoutPresenterBackground"
+                          TintColor="#FF25272B"
+                          TintOpacity="0.36"
+                          FallbackColor="#D81F2125" />
+            <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#2AFFFFFF" />
+            <AcrylicBrush x:Key="NumberBoxPopupBackground"
+                          TintColor="#FF25272B"
+                          TintOpacity="0.36"
+                          FallbackColor="#D81F2125" />
+            <SolidColorBrush x:Key="NumberBoxPopupBorderBrush" Color="#2AFFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundPointerOver" Color="#1FFFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundPressed" Color="#2BFFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelected" Color="#330078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelectedPointerOver" Color="#400078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelectedPressed" Color="#4D0078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBackgroundSelectedUnfocused" Color="#260078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrushPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrushSelected" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemRevealBorderBrushSelectedPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#1FFFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#2BFFFFFF" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#330078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#400078D4" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#4D0078D4" />
+            <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewItemSeparatorForeground" Color="#00000000" />
+            <AcrylicBrush x:Key="NavigationViewContentBackground"
+                          TintColor="#FF06121A"
+                          TintOpacity="0.24"
+                          FallbackColor="#E6071118" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#00000000" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="OSRTTAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTAccentHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTAccentPressedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTAccentSubtleBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTOnAccentBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="OSRTTPageSurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OSRTTCardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OSRTTCardBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="OSRTTControlBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OSRTTControlBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="OSRTTIconBadgeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OSRTTIconBadgeBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="OSRTTAnalysisIconForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="OSRTTSubtleTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="OSRTTNavigationPaneBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedPointerOverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTNavigationSelectedPressedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="OSRTTMetricBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="OSRTTChartPanelBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="NumberBoxPopupBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="NumberBoxPopupBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <CornerRadius x:Key="ControlCornerRadius">8,8,8,8</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+    <CornerRadius x:Key="OSRTTOverlayCornerRadius">12,12,12,12</CornerRadius>
+    <CornerRadius x:Key="ComboBoxItemCornerRadius">10,10,10,10</CornerRadius>
+    <CornerRadius x:Key="ComboBoxHiglightBorderCornerRadius">10,10,10,10</CornerRadius>
+    <CornerRadius x:Key="ComboBoxDropDownButtonBackgroundCornerRadius">8,8,8,8</CornerRadius>
+    <CornerRadius x:Key="OSRTTListItemCornerRadius">10,10,10,10</CornerRadius>
+    <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
+    <Thickness x:Key="ComboBoxDropdownBorderPadding">4</Thickness>
+    <Thickness x:Key="ComboBoxDropdownContentMargin">0</Thickness>
+    <Thickness x:Key="ComboBoxPopupBorderThemeThickness">1</Thickness>
+    <Thickness x:Key="ExpanderHeaderBorderThickness">0</Thickness>
+    <Thickness x:Key="ExpanderContentDownBorderThickness">0</Thickness>
+    <Thickness x:Key="ExpanderContentUpBorderThickness">0</Thickness>
+    <Thickness x:Key="FlyoutBorderThemeThickness">1</Thickness>
+    <Thickness x:Key="MenuFlyoutPresenterBorderThemeThickness">1</Thickness>
+    <Thickness x:Key="MenuFlyoutPresenterThemePadding">4</Thickness>
+    <Thickness x:Key="NavigationViewBorderThickness">0</Thickness>
+    <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+    <CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+    <Thickness x:Key="NumberBoxPopupBorderThickness">1</Thickness>
+
+    <!-- OSRTT Brand Colors -->
+    <Color x:Key="OSRTTAccentColor">#FF0078D4</Color>
+    <Color x:Key="OSRTTDarkGray">#FF3C3C3C</Color>
+    <Color x:Key="OSRTTMediumGray">#FF555555</Color>
+    <Color x:Key="OSRTTLightGray">#FF888888</Color>
+    <Color x:Key="OSRTTWhite">#FFFFFFFF</Color>
+    <Color x:Key="OSRTTBlue">#FF0078D4</Color>
+    <Color x:Key="OSRTTRed">#FFE74C3C</Color>
+    <Color x:Key="OSRTTYellow">#FFF39C12</Color>
+
+    <SolidColorBrush x:Key="OSRTTAccentSolidBrush" Color="{StaticResource OSRTTAccentColor}" />
+    <SolidColorBrush x:Key="OSRTTDarkGrayBrush" Color="{StaticResource OSRTTDarkGray}" />
+    <SolidColorBrush x:Key="OSRTTMediumGrayBrush" Color="{StaticResource OSRTTMediumGray}" />
+    <SolidColorBrush x:Key="OSRTTLightGrayBrush" Color="{StaticResource OSRTTLightGray}" />
+    <SolidColorBrush x:Key="OSRTTBlueBrush" Color="{StaticResource OSRTTBlue}" />
+    <SolidColorBrush x:Key="OSRTTRedBrush" Color="{StaticResource OSRTTRed}" />
+    <SolidColorBrush x:Key="OSRTTYellowBrush" Color="{StaticResource OSRTTYellow}" />
+
+    <Style x:Key="SurfaceCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource OSRTTCardBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="Margin" Value="0,0,0,14" />
+    </Style>
+
+    <Style x:Key="PageSurfaceStyle" TargetType="Border">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Padding" Value="20,16,20,20" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style x:Key="MetricCardStyle" TargetType="Border" BasedOn="{StaticResource SurfaceCardStyle}">
+        <Setter Property="Background" Value="{ThemeResource OSRTTMetricBrush}" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="MinHeight" Value="96" />
+    </Style>
+
+    <Style x:Key="ChartPanelStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource OSRTTChartPanelBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="10" />
+    </Style>
+
+    <Style TargetType="Expander">
+        <Setter Property="Background" Value="{ThemeResource OSRTTCardBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Primary Button Style -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="18,9" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="16,9" />
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <Style x:Key="SubtleCommandButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <Style x:Key="DashboardTestsSurfaceStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource OSRTTCardBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <Style x:Key="DashboardTestButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style x:Key="DashboardTestRowGridStyle" TargetType="Grid">
+        <Setter Property="MinHeight" Value="64" />
+        <Setter Property="Padding" Value="12,8,14,8" />
+        <Setter Property="ColumnSpacing" Value="14" />
+    </Style>
+
+    <Style x:Key="DashboardTestButtonSeparatorStyle" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="{ThemeResource OSRTTCardBorderBrush}" />
+        <Setter Property="Margin" Value="72,0,12,0" />
+    </Style>
+
+    <Style x:Key="DashboardCardBadgeStyle" TargetType="Border">
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="{ThemeResource OSRTTControlBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="DashboardCardChevronStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="6,0,0,0" />
+        <Setter Property="Glyph" Value="&#xE72A;" />
+    </Style>
+
+    <Style x:Key="DashboardTestStatusTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="DashboardSideCardStyle" TargetType="Border" BasedOn="{StaticResource SurfaceCardStyle}">
+        <Setter Property="Background" Value="{ThemeResource OSRTTChartPanelBrush}" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style x:Key="DashboardInfoRowGridStyle" TargetType="Grid">
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="ColumnSpacing" Value="12" />
+    </Style>
+
+    <Style x:Key="DashboardSideIconBadgeStyle" TargetType="Border">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="{ThemeResource OSRTTIconBadgeBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTIconBadgeBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="ChartModeRadioButtonStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+
+    <Style x:Key="ChartModeSwatchStyle" TargetType="Border">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Height" Value="14" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="ChartModeIconBadgeStyle" TargetType="Border">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="AnalysisCommandIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{ThemeResource OSRTTAnalysisIconForegroundBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="MetricChoiceButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="14,9" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+
+    <Style x:Key="SelectedMetricChoiceButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="{ThemeResource OSRTTAccentSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTAccentBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="{ThemeResource OSRTTControlBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemRevealStyle}">
+        <Setter Property="CornerRadius" Value="{ThemeResource OSRTTListItemCornerRadius}" />
+        <Setter Property="Margin" Value="0,1" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <Style TargetType="NumberBox">
+        <Setter Property="Background" Value="{ThemeResource OSRTTControlBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{ThemeResource OSRTTControlBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <Style TargetType="InfoBar">
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style TargetType="ListViewItem">
+        <Setter Property="CornerRadius" Value="{ThemeResource OSRTTListItemCornerRadius}" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- Section Title Style -->
+    <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
+    <Style x:Key="PageDescriptionTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="CaptionTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="FormLabelTextStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="StatusValueTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="SemiBoldTextStyle" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style x:Key="AboutTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <Style x:Key="MetricValueTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="ResultValueTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="SummaryValueTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="ListHeaderTextStyle" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style x:Key="TableHeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ListHeaderTextStyle}">
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="TableValueTextStyle" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="ExpanderContentStackStyle" TargetType="StackPanel">
+        <Setter Property="Padding" Value="20,12" />
+        <Setter Property="Spacing" Value="16" />
+    </Style>
+
+    <Style x:Key="CompactExpanderContentStackStyle" TargetType="StackPanel">
+        <Setter Property="Padding" Value="18,14" />
+        <Setter Property="Spacing" Value="10" />
+    </Style>
+
+    <Style x:Key="PageContentStackStyle" TargetType="StackPanel">
+        <Setter Property="Spacing" Value="14" />
+    </Style>
+
+    <Style x:Key="PageHeaderStackStyle" TargetType="StackPanel">
+        <Setter Property="Spacing" Value="4" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+    </Style>
+
+    <Style x:Key="MetricGridStyle" TargetType="Grid">
+        <Setter Property="Padding" Value="18,12" />
+        <Setter Property="ColumnSpacing" Value="12" />
+    </Style>
+
+    <Style x:Key="SettingsFormRowStyle" TargetType="Grid">
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="ColumnSpacing" Value="16" />
+    </Style>
+
+    <Style x:Key="ResultsTableRowGridStyle" TargetType="Grid">
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="ColumnSpacing" Value="12" />
+    </Style>
+
+    <Style x:Key="FormComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="{ThemeResource OSRTTControlBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="MinWidth" Value="220" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style x:Key="SettingsNumberBoxStyle" TargetType="NumberBox">
+        <Setter Property="Background" Value="{ThemeResource OSRTTControlBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTControlBorderBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Width" Value="120" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style x:Key="SmallProgressRingStyle" TargetType="ProgressRing">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+    </Style>
+
+    <Style x:Key="HeatmapLegendSwatchStyle" TargetType="Border">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+
+    <Style x:Key="HeatmapContainerStyle" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{ThemeResource OSRTTCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Background" Value="{ThemeResource OSRTTCardBrush}" />
+    </Style>
+
+    <Style TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
+        <Setter Property="CornerRadius" Value="{ThemeResource OSRTTOverlayCornerRadius}" />
+        <Setter Property="Padding" Value="{ThemeResource FlyoutContentPadding}" />
+    </Style>
+
+    <Style TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}">
+        <Setter Property="CornerRadius" Value="{ThemeResource OSRTTOverlayCornerRadius}" />
+        <Setter Property="Padding" Value="{ThemeResource MenuFlyoutPresenterThemePadding}" />
+    </Style>
+
+</ResourceDictionary>

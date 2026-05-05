@@ -1,0 +1,146 @@
+<Page
+    x:Class="OSRTT_WinUI3.Pages.ResponseTimePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer Background="Transparent">
+        <Border Style="{StaticResource PageSurfaceStyle}" Margin="8,0,8,8">
+        <StackPanel Style="{StaticResource PageContentStackStyle}">
+
+            <StackPanel Style="{StaticResource PageHeaderStackStyle}">
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Response Time Testing" />
+                <TextBlock Style="{StaticResource PageDescriptionTextStyle}"
+                           Text="Measure pixel response times across all RGB colour transitions" />
+            </StackPanel>
+
+            <InfoBar x:Name="StatusInfoBar"
+                     IsClosable="False" IsIconVisible="True" IsOpen="True"
+                     Severity="Informational" Title="Ready"
+                     Message="Configure settings and press Start Test" />
+
+            <!-- Start / Stop -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="StartBtn"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="Start Response Time Test"
+                            Click="StartBtn_Click" />
+                    <Button x:Name="StopBtn"
+                            Content="Stop"
+                            IsEnabled="False"
+                            Click="StopBtn_Click" />
+                </StackPanel>
+                <TextBlock x:Name="RunLabel"
+                           Grid.Column="1"
+                           Style="{StaticResource FormLabelTextStyle}"
+                           Text="Ready" />
+            </Grid>
+
+            <ProgressBar x:Name="TestProgress" IsIndeterminate="False" Maximum="100" Minimum="0" Value="0" />
+
+            <!-- Summary stats -->
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource MetricCardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Avg Complete RT" />
+                        <TextBlock x:Name="AvgAllText" Style="{StaticResource ResultValueTextStyle}" Text="-- ms" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource MetricCardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Avg Initial RT" />
+                        <TextBlock x:Name="AvgGtgText" Style="{StaticResource ResultValueTextStyle}" Text="-- ms" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource MetricCardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Avg Overshoot" />
+                        <TextBlock x:Name="AvgOsText" Style="{StaticResource ResultValueTextStyle}" Text="-- %" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Style="{StaticResource MetricCardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Visual Response Rating" />
+                        <TextBlock x:Name="VrrText" Style="{StaticResource ResultValueTextStyle}" Text="--" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Test Settings -->
+            <Expander HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Header="Test Settings"
+                      IsExpanded="True">
+                <Grid Padding="0,12,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Runs -->
+                    <StackPanel Grid.Column="0" Spacing="6" Padding="0,0,16,0">
+                        <TextBlock Text="Test Runs" Style="{StaticResource SemiBoldTextStyle}" />
+                        <TextBlock Style="{StaticResource CaptionTextStyle}"
+                                   Text="Number of times to run all transitions (results are averaged)" />
+                        <NumberBox x:Name="RunsBox"
+                                   Minimum="1" Maximum="10"
+                                   Style="{StaticResource SettingsNumberBoxStyle}"
+                                   SpinButtonPlacementMode="Inline"
+                                   ValueChanged="RunsBox_ValueChanged" />
+                    </StackPanel>
+
+                    <!-- VSync -->
+                    <StackPanel Grid.Column="1" Spacing="6" Padding="0,0,16,0">
+                        <TextBlock Text="VSync" Style="{StaticResource SemiBoldTextStyle}" />
+                        <TextBlock Style="{StaticResource CaptionTextStyle}"
+                                   Text="Enable VSync in the test game. Disable for free-run results." />
+                        <ToggleSwitch x:Name="VSyncToggle"
+                                      OnContent="On" OffContent="Off"
+                                      IsOn="False"
+                                      Toggled="VSyncToggle_Toggled" />
+                    </StackPanel>
+
+                    <!-- Capture Time info -->
+                    <StackPanel Grid.Column="2" Spacing="6">
+                        <TextBlock Text="Capture Time" Style="{StaticResource SemiBoldTextStyle}" />
+                        <TextBlock Style="{StaticResource CaptionTextStyle}"
+                                   Text="Set in Settings page. Currently 100ms (N1 command sent on connect)." />
+                        <ComboBox x:Name="CaptureTimeBox"
+                                  Style="{StaticResource FormComboBoxStyle}"
+                                  MinWidth="160"
+                                  PlaceholderText="Capture time"
+                                  SelectionChanged="CaptureTimeBox_SelectionChanged">
+                            <ComboBoxItem Content="50ms (N0)" Tag="0" />
+                            <ComboBoxItem Content="100ms (N1)" Tag="1" />
+                            <ComboBoxItem Content="150ms (N2)" Tag="2" />
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+            </Expander>
+
+            <!-- Transition results -->
+            <Expander HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Header="Transition Results"
+                      IsExpanded="True">
+                <StackPanel Style="{StaticResource CompactExpanderContentStackStyle}">
+                    <ListView x:Name="TransitionList" MaxHeight="400" SelectionMode="None" />
+                </StackPanel>
+            </Expander>
+
+        </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>
